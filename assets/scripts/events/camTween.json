@@ -1,0 +1,4 @@
+{
+  "val1": "x,y[,zoom], or zoom only. Leave empty to release the camera.",
+  "val2": "Duration in seconds,easing name"
+}

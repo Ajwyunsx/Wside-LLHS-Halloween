@@ -1,0 +1,29 @@
+var strength = 0.0;
+var hudTween = null;
+var gameTween = null;
+
+function event(name, value1, value2)
+{
+	if (name != 'Bopping HUD')
+		return;
+	var amount = Std.parseFloat(value1);
+	if (!Math.isNaN(amount))
+		strength = amount;
+}
+
+function beatHit(beat)
+{
+	if (strength == 0)
+		return;
+
+	if (hudTween != null)
+		hudTween.cancel();
+	if (gameTween != null)
+		gameTween.cancel();
+
+	var angle = strength * (beat % 2 == 0 ? 12 : -12);
+	camHUD.angle = angle;
+	camGame.angle = angle;
+	hudTween = FlxTween.tween(camHUD, {angle: 0}, 0.5, {ease: FlxEase.backOut});
+	gameTween = FlxTween.tween(camGame, {angle: 0}, 0.5, {ease: FlxEase.backOut});
+}

@@ -1,0 +1,32 @@
+var background = null;
+var motionTime = 0.0;
+
+function create()
+{
+	camGame.bgColor = 0xFFFFFFFF;
+	wSides.cameraPositions = [[500, 350], [800, 350], [600, 320]];
+	background = new FlxSprite(100, -100).loadGraphic(Paths.image('Stages/9178'));
+	add(background, true);
+	add(new FlxSprite(1800, 0).loadGraphic(Paths.image('I am a piano')), true);
+}
+
+function updatePost(elapsed)
+{
+	motionTime += elapsed;
+	var vertical = (Math.sin(motionTime * Math.PI * 0.5) + 1) * 0.5;
+	var stretch = (Math.sin(motionTime * Math.PI * 0.7) + 1) * 0.5;
+	background.y = -80 - 100 * vertical;
+	background.scale.set(0.95 + 0.15 * stretch, 1.1 - 0.15 * stretch);
+
+	var section = songSection();
+	var gfSection = section != null && section.gfSection == true;
+	game.defaultCamZoom = gfSection ? (curBeat >= 192 ? 0.5 : 0.75) : 0.6;
+}
+
+function beatHit(beat)
+{
+	if (beat == 160)
+		wSides.cameraPositions[2] = [1600, 320];
+	else if (beat == 192)
+		wSides.cameraPositions[2] = [700, 300];
+}

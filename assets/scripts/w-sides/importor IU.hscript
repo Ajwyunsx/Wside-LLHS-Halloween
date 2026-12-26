@@ -1,0 +1,40 @@
+var background = null;
+var progress = null;
+var title = null;
+
+function createPost()
+{
+	if (ClientPrefs.timeBarType == 'Disabled')
+		return;
+	game.timeBar.visible = false;
+	game.timeBarBG.visible = false;
+	game.timeTxt.visible = false;
+
+	background = new FlxSprite().loadGraphic(Paths.image('timeBar', 'preload'));
+	progress = new FlxSprite().makeGraphic(391, 10, 0xFF00FF00);
+	title = new FlxText(0, 0, 500, PlayState.SONG.song, 13);
+	title.setFormat(Paths.font('liberbold.ttf'), 13, 0xFFFFFFFF, 'left', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+	for (item in [background, progress, title])
+	{
+		item.cameras = [camHUD];
+		item.alpha = 0;
+		add(item, true);
+	}
+}
+
+function updatePost(elapsed)
+{
+	if (background == null)
+		return;
+	var bar = game.timeBar;
+	var x = bar.x - 341;
+	var y = bar.y - 6;
+	var ratio = Math.max(0, Math.min(1, bar.percent / 100));
+	background.setPosition(x, y);
+	progress.scale.x = ratio;
+	progress.setPosition(x + 4 - (391 * (1 - ratio) / 2), y + 5);
+	title.setPosition(x + 10, y + 1);
+	background.alpha = bar.alpha;
+	progress.alpha = bar.alpha;
+	title.alpha = bar.alpha;
+}

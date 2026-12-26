@@ -1,0 +1,45 @@
+var whiteFlash = null;
+var blackFlash = null;
+var whiteTween = null;
+var blackTween = null;
+
+function overlay(color)
+{
+	var sprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, color);
+	sprite.scrollFactor.set();
+	sprite.cameras = [PlayState.SONG.song == 'Lethal Saboteur' ? camHUD : camOther];
+	sprite.alpha = 0;
+	add(sprite, true);
+	return sprite;
+}
+
+function event(name, value1, value2)
+{
+	if (name != 'Flash Camera')
+		return;
+
+	var whiteDuration = Std.parseFloat(value1);
+	if (ClientPrefs.flashing && !Math.isNaN(whiteDuration) && whiteDuration > 0)
+	{
+		if (whiteFlash == null)
+		{
+			whiteFlash = overlay(0xFFFFFFFF);
+			whiteFlash.blend = BlendMode.ADD;
+		}
+		if (whiteTween != null)
+			whiteTween.cancel();
+		whiteFlash.alpha = 1;
+		whiteTween = FlxTween.tween(whiteFlash, {alpha: 0}, whiteDuration);
+	}
+
+	var blackDuration = Std.parseFloat(value2);
+	if (!Math.isNaN(blackDuration) && blackDuration > 0)
+	{
+		if (blackFlash == null)
+			blackFlash = overlay(0xFF000000);
+		if (blackTween != null)
+			blackTween.cancel();
+		blackFlash.alpha = 1;
+		blackTween = FlxTween.tween(blackFlash, {alpha: 0}, blackDuration);
+	}
+}

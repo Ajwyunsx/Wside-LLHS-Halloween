@@ -1,0 +1,34 @@
+var first = null;
+var second = null;
+
+function create()
+{
+	camGame.bgColor = 0xFF9D9696;
+	wSides.cameraPositions = [[180, 30], [230, 30]];
+	if (game.gf != null)
+		game.gf.visible = false;
+
+	first = new FlxSprite(-220, -300).loadGraphic(Paths.image('Stages/IDK/idk1'));
+	second = new FlxSprite(-220, -300).loadGraphic(Paths.image('Stages/IDK/idk2'));
+	second.visible = false;
+	add(first, true);
+	add(second, true);
+
+	var alice = new FlxSprite(138, -40);
+	alice.frames = Paths.getSparrowAtlas('Stages/IDK/Poor Alice');
+	alice.animation.addByPrefix('idle', 'Poor Alice', 24, true);
+	alice.scale.set(0.57, 0.55);
+	alice.updateHitbox();
+	alice.animation.play('idle');
+	add(alice, true);
+}
+
+function beatHit(beat)
+{
+	first.visible = beat % 2 != 0;
+	second.visible = !first.visible;
+	if (game.boyfriend.animation.curAnim.name == 'idle')
+		game.boyfriend.playAnim('idle', true);
+	if (game.dad.animation.curAnim.name == 'idle')
+		game.dad.playAnim('idle', true);
+}

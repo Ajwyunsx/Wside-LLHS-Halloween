@@ -1,0 +1,25 @@
+var firstPulse = null;
+var secondPulse = null;
+
+function beatHit(beat)
+{
+	var one = game.iconP1;
+	var two = game.iconP2;
+	if (firstPulse != null)
+		firstPulse.cancel();
+	if (secondPulse != null)
+		secondPulse.cancel();
+
+	one.scale.set(1, 1);
+	two.scale.set(1, 1);
+	var song = PlayState.SONG.song;
+	if (beat % 2 == 0 && song != 'Double Whammy' && song != 'Last Stand')
+	{
+		one.scale.set(1.2, 1.2);
+		two.scale.set(1.2, 1.2);
+		firstPulse = FlxTween.tween(one.scale, {x: 1, y: 1}, 0.3, {ease: FlxEase.quadOut});
+		secondPulse = FlxTween.tween(two.scale, {x: 1, y: 1}, 0.3, {ease: FlxEase.quadOut});
+	}
+	one.updateHitbox();
+	two.updateHitbox();
+}

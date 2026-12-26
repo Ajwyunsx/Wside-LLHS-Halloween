@@ -1,0 +1,72 @@
+var colors = ['Purple', 'Blue', 'Green', 'Red'];
+var player = [];
+var opponent = [];
+
+function cover(color)
+{
+	var sprite = new FlxSprite();
+	sprite.frames = Paths.getSparrowAtlas('holdcover/holdCover' + color);
+	sprite.animation.addByPrefix('hold', 'holdCover' + color, 24, true);
+	sprite.animation.addByPrefix('end', 'holdCoverEnd' + color, 24, false);
+	sprite.cameras = [camHUD];
+	sprite.visible = false;
+	add(sprite, true);
+	return sprite;
+}
+
+function createPost()
+{
+	for (color in colors)
+	{
+		player.push(cover(color));
+		if (!ClientPrefs.middleScroll)
+			opponent.push(cover(color));
+	}
+}
+
+function showCover(note, strums, covers)
+{
+	if (!note.isSustainNote || note.noteData < 0 || note.noteData >= covers.length)
+		return;
+	var sprite = covers[note.noteData];
+	var strum = strums.members[note.noteData];
+	if (strum == null || note.animation.curAnim == null)
+		return;
+
+	var end = endsWith(note.animation.curAnim.name, 'end');
+	sprite.setPosition(strum.x - 110, strum.y - 93);
+	sprite.shader = note.colorSwap == null ? null : note.colorSwap.shader;
+	sprite.visible = true;
+	sprite.animation.play(end ? 'end' : 'hold', end);
+	if (end)
+		note.visible = false;
+}
+
+function noteHit(note)
+{
+	showCover(note, game.playerStrums, player);
+}
+
+function oppHitNote(note)
+{
+	showCover(note, game.opponentStrums, opponent);
+}
+
+function missNote(note)
+{
+	if (note.isSustainNote && note.noteData >= 0 && note.noteData < player.length)
+		player[note.noteData].visible = false;
+}
+
+function updatePost(elapsed)
+{
+	var releases = releasedNotes();
+	for (i in 0...player.length)
+		if (releases[i] && player[i].animation.curAnim != null && player[i].animation.curAnim.name == 'hold')
+			player[i].visible = false;
+
+	for (group in [player, opponent])
+		for (sprite in group)
+			if (sprite.visible && sprite.animation.curAnim.name == 'end' && sprite.animation.curAnim.finished)
+				sprite.visible = false;
+}

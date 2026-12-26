@@ -1,0 +1,19 @@
+var fade = null;
+
+function event(name, value1, value2)
+{
+	if (name != 'HUD Fade')
+		return;
+	var alpha = Std.parseFloat(value1);
+	var duration = Std.parseFloat(value2);
+	if (Math.isNaN(alpha))
+		return;
+
+	if (fade != null)
+		fade.cancel();
+	alpha = Math.max(0, Math.min(1, alpha));
+	if (Math.isNaN(duration) || duration <= 0)
+		camHUD.alpha = alpha;
+	else
+		fade = FlxTween.tween(camHUD, {alpha: alpha}, duration);
+}

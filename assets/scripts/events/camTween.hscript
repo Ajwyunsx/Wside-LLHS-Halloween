@@ -1,0 +1,76 @@
+var moveTween = null;
+var zoomTween = null;
+var zooming = false;
+
+function easing(name)
+{
+	var fn = Reflect.field(FlxEase, trimText(name));
+	return Reflect.isFunction(fn) ? fn : FlxEase.linear;
+}
+
+function event(name, value1, value2)
+{
+	if (name != 'camTween' || wSides == null || game.camFollow == null)
+		return;
+
+	if (trimText(value1) == '')
+	{
+		if (moveTween != null)
+			moveTween.cancel();
+		if (zoomTween != null)
+			zoomTween.cancel();
+		wSides.cameraTweenActive = false;
+		zooming = false;
+		setCameraForced(false);
+		return;
+	}
+
+	var fields = value1.split(',');
+	var timing = value2.split(',');
+	var duration = Std.parseFloat(trimText(timing[0]));
+	if (Math.isNaN(duration))
+		duration = 0;
+	var ease = timing.length > 1 ? easing(timing[1]) : FlxEase.linear;
+	var x = Std.parseFloat(trimText(fields[0]));
+	var y = fields.length > 1 ? Std.parseFloat(trimText(fields[1])) : Math.NaN;
+	var zoom = fields.length == 3 ? Std.parseFloat(trimText(fields[2])) : (fields.length == 1 ? x : Math.NaN);
+
+	if (fields.length >= 2 && !Math.isNaN(x) && !Math.isNaN(y))
+	{
+		wSides.cameraTweenActive = true;
+		setCameraForced(true);
+		if (moveTween != null)
+			moveTween.cancel();
+		if (duration <= 0)
+			game.camFollow.set(x, y);
+		else
+			moveTween = FlxTween.tween(game.camFollow, {x: x, y: y}, duration, {ease: ease});
+	}
+
+	if (!Math.isNaN(zoom) && zoom > 0)
+	{
+		if (zoomTween != null)
+			zoomTween.cancel();
+		zooming = duration > 0;
+		if (!zooming)
+		{
+			camGame.zoom = zoom;
+			game.defaultCamZoom = zoom;
+		}
+		else
+			zoomTween = FlxTween.tween(camGame, {zoom: zoom}, duration, {
+				ease: ease,
+				onComplete: function(tween)
+				{
+					game.defaultCamZoom = zoom;
+					zooming = false;
+				}
+			});
+	}
+}
+
+function updatePost(elapsed)
+{
+	if (zooming)
+		game.defaultCamZoom = camGame.zoom;
+}

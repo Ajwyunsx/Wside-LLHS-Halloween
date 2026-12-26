@@ -1,0 +1,23 @@
+var flash = null;
+var fade = null;
+
+function event(name, value1, value2)
+{
+	if (name != 'Reactor Beep')
+		return;
+
+	if (ClientPrefs.flashing)
+	{
+		if (flash == null)
+		{
+			flash = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFFFF0000);
+			flash.cameras = [camOther];
+			add(flash, true);
+		}
+		if (fade != null)
+			fade.cancel();
+		flash.alpha = 0.15;
+		fade = FlxTween.tween(flash, {alpha: 0}, 1, {ease: FlxEase.sineOut});
+	}
+	game.triggerEventNote('Add Camera Zoom', '0.015', '0.03');
+}

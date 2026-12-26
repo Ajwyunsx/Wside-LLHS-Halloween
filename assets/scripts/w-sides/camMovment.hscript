@@ -1,0 +1,31 @@
+function updatePost(elapsed)
+{
+	var positions = wSides.cameraPositions;
+	if (positions == null || wSides.cameraTweenActive || game.camFollow == null)
+		return;
+
+	var section = songSection();
+	if (section == null)
+		return;
+
+	var index = section.gfSection && positions.length > 2 ? 2 : (section.mustHitSection ? 1 : 0);
+	var position = positions[index];
+	if (position == null)
+		return;
+
+	var character = index == 2 ? game.gf : (index == 1 ? game.boyfriend : game.dad);
+	var x = position[0];
+	var y = position[1];
+	if (character != null && character.animation.curAnim != null)
+	{
+		switch (character.animation.curAnim.name)
+		{
+			case 'singLEFT': x -= 15;
+			case 'singRIGHT': x += 15;
+			case 'singUP': y -= 15;
+			case 'singDOWN': y += 15;
+		}
+	}
+	setCameraForced(true);
+	game.camFollow.set(x, y);
+}

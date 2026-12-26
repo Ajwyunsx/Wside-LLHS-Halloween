@@ -1,0 +1,78 @@
+var rating = null;
+var digits = [];
+var pulse = null;
+var idle = 0.0;
+var center = null;
+var ratingY = null;
+var comboY = null;
+var digitScale = 0.3;
+var ratingScale = 0.42;
+
+function sprite(image, library)
+{
+	var sprite = new FlxSprite().loadGraphic(Paths.image(image, library));
+	sprite.cameras = [camHUD];
+	sprite.alpha = 0;
+	add(sprite, true);
+	return sprite;
+}
+
+function createPost()
+{
+	game.showRating = false;
+	game.showComboNum = false;
+	center = FlxG.width * (ClientPrefs.middleScroll ? 0.75 : 0.5);
+	ratingY = FlxG.height * (ClientPrefs.downScroll ? 0.80 : 0.08);
+	comboY = ratingY + 60;
+	rating = sprite('sick', 'preload');
+	for (i in 0...4)
+		digits.push(sprite('num0', null));
+}
+
+function noteHit(note)
+{
+	if (note.isSustainNote || ClientPrefs.hideHud || rating == null)
+		return;
+
+	rating.loadGraphic(Paths.image(note.rating == null || note.rating == '' ? 'sick' : note.rating, 'preload'));
+	rating.scale.set(ratingScale, ratingScale);
+	rating.updateHitbox();
+	rating.setPosition(center - rating.width / 2, ratingY);
+	rating.alpha = 1;
+	if (pulse != null)
+		pulse.cancel();
+	rating.scale.set(0.48, 0.48);
+	pulse = FlxTween.tween(rating.scale, {x: ratingScale, y: ratingScale}, 0.2, {ease: FlxEase.cubeOut});
+
+	var combo = padTextLeft(Std.string(game.combo), '0', 3);
+	if (combo.length > digits.length)
+		combo = combo.substr(combo.length - digits.length);
+	var spacing = 86 * digitScale;
+	var left = center - spacing * combo.length / 2;
+	for (i in 0...digits.length)
+	{
+		var digit = digits[i];
+		digit.alpha = i < combo.length ? 1 : 0;
+		if (i < combo.length)
+		{
+			digit.loadGraphic(Paths.image('num' + combo.charAt(i)));
+			digit.scale.set(digitScale, digitScale);
+			digit.updateHitbox();
+			digit.setPosition(left + (i + 0.5) * spacing - digit.width / 2, comboY);
+		}
+	}
+	idle = 1.5;
+}
+
+function updatePost(elapsed)
+{
+	if (idle <= 0 || rating == null)
+		return;
+
+	idle = Math.max(0, idle - elapsed);
+	var opacity = Math.min(1, idle * 2);
+	rating.alpha = opacity;
+	for (digit in digits)
+		if (digit.alpha > 0)
+			digit.alpha = opacity;
+}

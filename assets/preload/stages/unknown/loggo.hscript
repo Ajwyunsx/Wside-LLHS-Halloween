@@ -1,0 +1,84 @@
+var dancers = [];
+var spooky = false;
+
+function scenery(name, x, y, front)
+{
+	var sprite = new FlxSprite(x, y).loadGraphic(Paths.image('Stages/Loggo/' + name));
+	sprite.scale.set(1.8, 1.8);
+	sprite.updateHitbox();
+	add(sprite, front);
+	return sprite;
+}
+
+function dancer(name, x, y, scale, prefix, flip, front)
+{
+	var sprite = new FlxSprite(x, y);
+	sprite.frames = Paths.getSparrowAtlas('Stages/Loggo/Character/' + name);
+	sprite.animation.addByPrefix('idle', prefix, 20, false);
+	sprite.scale.set(scale, scale);
+	sprite.updateHitbox();
+	sprite.flipX = flip;
+	sprite.animation.play('idle');
+	add(sprite, front);
+	dancers.push(sprite);
+	return sprite;
+}
+
+function createPost()
+{
+	if (game.gf != null)
+		game.gf.visible = false;
+
+	var song = PlayState.SONG.song;
+	spooky = song == 'Spookpostor';
+	scenery('bg', -600, 60, false);
+	scenery('tree', -600, 60, false);
+	scenery(song == 'Christmas' ? '30' : '31', -600, 60, false);
+
+	if (!spooky)
+	{
+		dancer('black', 280, 380, 0.28, 'black_idle', false, false);
+		dancer('cheese', -180, 420, 0.28, 'cheeseidle', false, false);
+		dancer('ItamanyWilliams', -360, 420, 0.28, 'green_idle', false, false);
+		dancer('lingwan', -520, 510, 0.3, 'lingwanidle', false, false);
+		dancer('tails', 360, 420, 0.3, 'tailsidle', true, false);
+		dancer('greenhat', 620, 560, 0.3, 'hatidle', true, false);
+		wSides.orange = dancer('orange', 1000, 630, 0.46, 'orange walk', true, true);
+		wSides.crewmate = dancer('crewmate_walk', -1000, 500, 0.4, 'walk', false, true);
+		camGame.zoom = 1;
+		game.defaultCamZoom = 1;
+	}
+	else
+	{
+		camGame.alpha = 0;
+		camHUD.alpha = 0;
+		game.cameraSpeed = 0.6;
+	}
+
+	scenery('ribbon1', -600, 60, true);
+	scenery('ribbon2', -600, 60, true).blend = BlendMode.ADD;
+	scenery('gift', -650, -40, true);
+	scenery('pumpkin', -600, -40, true);
+
+	if (spooky)
+	{
+		var light = scenery('light', -600, 60, true);
+		light.scale.set(10, 10);
+		light.alpha = 0.9;
+		light.blend = BlendMode.MULTIPLY;
+	}
+
+	var vignette = new FlxSprite().loadGraphic(Paths.image('vignette'));
+	vignette.setGraphicSize(FlxG.width, FlxG.height);
+	vignette.updateHitbox();
+	vignette.cameras = [camOther];
+	vignette.alpha = 0.2;
+	add(vignette, true);
+}
+
+function beatHit(beat)
+{
+	if (beat % 2 == 0)
+		for (sprite in dancers)
+			sprite.animation.play('idle', true);
+}

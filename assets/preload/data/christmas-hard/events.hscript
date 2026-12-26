@@ -1,0 +1,23 @@
+function createPost()
+{
+	wSides.cameraPositions = [[100, 600], [260, 600]];
+}
+
+function beatHit(beat)
+{
+	switch (beat)
+	{
+		case 96:
+			if (wSides.orange != null)
+				FlxTween.tween(wSides.orange, {x: -1000}, 18);
+		case 160:
+			wSides.cameraPositions = [[180, 600], [180, 600]];
+			if (wSides.crewmate != null)
+				FlxTween.tween(wSides.crewmate, {x: 1000}, 16);
+		case 174:
+			wSides.cameraPositions = [[100, 600], [250, 600]];
+		case 196:
+			wSides.cameraPositions = [[180, 600], [180, 600]];
+			game.defaultCamZoom = 0.9;
+	}
+}

@@ -1,0 +1,6 @@
+function oppHitNote(note)
+{
+	camGame.shake(0.015, 0.015);
+	if (game.health > 0.1)
+		game.health = Math.max(0.1, game.health - 0.005);
+}

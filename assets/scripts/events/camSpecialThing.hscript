@@ -1,0 +1,25 @@
+function anchor(value)
+{
+	var fields = value.split(',');
+	if (fields.length != 2)
+		return null;
+	var x = Std.parseFloat(trimText(fields[0]));
+	var y = Std.parseFloat(trimText(fields[1]));
+	if (Math.isNaN(x) || Math.isNaN(y))
+		return null;
+	return [x, y];
+}
+
+function event(name, value1, value2)
+{
+	if (name != 'camSpecialThing' || wSides == null)
+		return;
+
+	var opponent = anchor(value1);
+	var player = anchor(value2);
+	if (opponent == null || player == null)
+		return;
+
+	var positions = wSides.cameraPositions;
+	wSides.cameraPositions = positions != null && positions.length > 2 ? [opponent, player, positions[2]] : [opponent, player];
+}

@@ -1,0 +1,81 @@
+var scorePulse = null;
+var botPulse = null;
+
+function createPost()
+{
+	var score = game.scoreTxt;
+	score.setFormat(Paths.font('zhcn.otf'), 22, 0xFFFFFFFF, 'center', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+	score.borderSize = 2;
+	var bot = game.botplayTxt;
+	bot.font = Paths.font('zhcn.otf');
+	bot.text = 'VS IMPOSTOR W Sides.exe';
+	bot.size = 23;
+	bot.y = ClientPrefs.downScroll ? 150 : 580;
+	updateScore(false);
+}
+
+function updatePost(elapsed)
+{
+	var character = game.dad;
+	var song = PlayState.SONG.song;
+	var colors = character.healthColorArray;
+	var color = character.curCharacter == 'black' || character.curCharacter == 'blackdk' || song == 'Defeat' || song == 'Finale'
+		? 0xFFFF0000 : colorFromRGB(colors[0], colors[1], colors[2]);
+	game.scoreTxt.color = color;
+	game.botplayTxt.color = color;
+
+	if (ClientPrefs.middleScroll)
+		for (strum in game.opponentStrums.members)
+			strum.alpha = 0;
+}
+
+function noteHit(note)
+{
+	if (note.isSustainNote)
+		return;
+	var one = game.scoreTxt.scale;
+	var two = game.botplayTxt.scale;
+	if (scorePulse != null)
+		scorePulse.cancel();
+	if (botPulse != null)
+		botPulse.cancel();
+	one.set(1.075, 1.075);
+	two.set(1.075, 1.075);
+	scorePulse = FlxTween.tween(one, {x: 1, y: 1}, 0.2);
+	botPulse = FlxTween.tween(two, {x: 1, y: 1}, 0.2);
+}
+
+function formatScore(score)
+{
+	var input = Std.string(score);
+	var output = '';
+	for (i in 0...input.length)
+	{
+		output += input.charAt(i);
+		var remaining = input.length - i - 1;
+		if (remaining > 0 && remaining % 3 == 0 && input.charAt(i) != '-')
+			output += ',';
+	}
+	return output;
+}
+
+function grade(accuracy, misses)
+{
+	if (accuracy >= 98 && misses == 0) return 'P';
+	if (accuracy >= 95 && misses < 10) return 'S';
+	if (accuracy >= 90) return 'A';
+	if (accuracy >= 80) return 'B';
+	if (accuracy >= 50) return 'C';
+	if (accuracy >= 40) return 'D';
+	return 'F';
+}
+
+function updateScore(miss)
+{
+	var accuracy = game.ratingPercent * 100;
+	var percentage = accuracy > 0 ? Math.floor(accuracy) + '%' : 'N/A';
+	var letter = accuracy > 0 ? grade(accuracy, game.songMisses) : 'N/A';
+	game.scoreTxt.text = '分数: ' + formatScore(game.songScore) + ' | 失误数: ' + game.songMisses
+		+ ' | 准确度: ' + percentage + ' | 评分: ' + letter;
+	return ScriptReturn.PUASE;
+}

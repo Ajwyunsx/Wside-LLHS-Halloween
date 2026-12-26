@@ -1,0 +1,60 @@
+var rows = [null, null, null];
+var driftX = [-25, 0, 0, 25];
+var driftY = [0, 25, -25, 0];
+
+function remember(index, character, note)
+{
+	if (note.isSustainNote || character == null || character.frame == null || !character.visible)
+		return;
+
+	var previous = rows[index];
+	if (previous != null && previous.character == character && previous.time == note.strumTime && previous.direction != note.noteData)
+		ghostTrail(character, previous);
+	rows[index] = {
+		character: character,
+		time: note.strumTime,
+		direction: note.noteData,
+		frame: character.frame,
+		offsetX: character.offset.x,
+		offsetY: character.offset.y
+	};
+}
+
+function noteHit(note)
+{
+	remember(0, note.gfNote ? game.gf : game.boyfriend, note);
+}
+
+function oppHitNote(note)
+{
+	if (note.gfNote)
+		remember(1, game.gf, note);
+	else
+		remember(2, game.dad, note);
+}
+
+function ghostTrail(character, pose)
+{
+	var ghost = new FlxSprite(character.x, character.y);
+	ghost.frames = character.frames;
+	ghost.frame = pose.frame;
+	ghost.antialiasing = character.antialiasing;
+	ghost.offset.set(pose.offsetX, pose.offsetY);
+	ghost.scale.set(character.scale.x, character.scale.y);
+	ghost.scrollFactor.set(character.scrollFactor.x, character.scrollFactor.y);
+	ghost.flipX = character.flipX;
+	ghost.flipY = character.flipY;
+	ghost.alpha = 0.8 * character.alpha;
+	ghost.angle = character.angle;
+	ghost.blend = BlendMode.HARDLIGHT;
+	var color = character.healthColorArray;
+	ghost.color = colorFromRGB(Std.int(Math.min(color[0] + 50, 255)), Std.int(Math.min(color[1] + 50, 255)),
+		Std.int(Math.min(color[2] + 50, 255)));
+	add(ghost, false);
+	FlxTween.tween(ghost, {x: ghost.x + driftX[pose.direction], y: ghost.y + driftY[pose.direction]}, 0.35, {ease: FlxEase.sineOut});
+	FlxTween.tween(ghost, {alpha: 0}, 0.75, {onComplete: function(tween)
+	{
+		remove(ghost);
+		ghost.destroy();
+	}});
+}

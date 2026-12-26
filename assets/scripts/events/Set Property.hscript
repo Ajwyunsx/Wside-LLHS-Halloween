@@ -1,0 +1,13 @@
+function event(name, property, value)
+{
+	if (name != 'Set Property' || wSides == null)
+		return;
+	var number = Std.parseFloat(value);
+	if (Math.isNaN(number))
+		return;
+	switch (property)
+	{
+		case 'camGame.alpha': camGame.alpha = number;
+		case 'cameraSpeed': game.cameraSpeed = number;
+	}
+}

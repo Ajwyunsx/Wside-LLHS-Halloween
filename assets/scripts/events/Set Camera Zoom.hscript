@@ -1,0 +1,49 @@
+var zoomTween = null;
+var zooming = false;
+
+function event(name, value1, value2)
+{
+	if (name == 'Add Camera Zoom' && zooming)
+	{
+		var bump = Std.parseFloat(value1);
+		if (ClientPrefs.camZooms && camGame.zoom < 1.5)
+			camGame.zoom -= Math.isNaN(bump) ? 0.015 : bump;
+		return;
+	}
+	if (name != 'Set Camera Zoom')
+		return;
+
+	var zoom = Std.parseFloat(value1);
+	if (Math.isNaN(zoom) || zoom <= 0)
+		return;
+
+	if (zoomTween != null)
+		zoomTween.cancel();
+	zooming = false;
+	game.defaultCamZoom = zoom;
+
+	var multiplier = Std.parseFloat(value2);
+	if (Math.isNaN(multiplier) || multiplier == 0)
+	{
+		if (multiplier == 0 && trimText(value2) != '')
+			camGame.zoom = zoom;
+		return;
+	}
+
+	var duration = Math.max(0, Conductor.stepCrochet * 0.015 * multiplier - 0.1);
+	if (duration == 0)
+	{
+		camGame.zoom = zoom;
+		return;
+	}
+
+	zooming = true;
+	zoomTween = FlxTween.tween(camGame, {zoom: zoom}, duration, {
+		ease: FlxEase.sineOut,
+		onComplete: function(tween)
+		{
+			zooming = false;
+			game.defaultCamZoom = camGame.zoom;
+		}
+	});
+}

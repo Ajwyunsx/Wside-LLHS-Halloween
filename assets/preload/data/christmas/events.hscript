@@ -1,0 +1,12 @@
+function createPost()
+{
+	wSides.cameraPositions = [[100, 600], [260, 600]];
+}
+
+function beatHit(beat)
+{
+	if (beat == 120 && wSides.orange != null)
+		FlxTween.tween(wSides.orange, {x: -1000}, 18);
+	if (beat == 152 && wSides.crewmate != null)
+		FlxTween.tween(wSides.crewmate, {x: 1000}, 16);
+}

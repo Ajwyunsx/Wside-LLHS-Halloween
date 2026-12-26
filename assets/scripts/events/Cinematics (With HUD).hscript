@@ -1,0 +1,35 @@
+// Original event by RamenDominoes.
+var topBar = null;
+var bottomBar = null;
+var topTween = null;
+var bottomTween = null;
+
+function event(name, value1, value2)
+{
+	if (name != 'Cinematics (With HUD)')
+		return;
+
+	var duration = Std.parseFloat(value1);
+	var distance = Std.parseFloat(value2);
+	if (Math.isNaN(duration) || Math.isNaN(distance))
+		return;
+	if (topBar == null)
+	{
+		topBar = new FlxSprite(0, -360).makeGraphic(FlxG.width, 360, 0xFF000000);
+		bottomBar = new FlxSprite(0, FlxG.height).makeGraphic(FlxG.width, 360, 0xFF000000);
+		topBar.cameras = [camHUD];
+		bottomBar.cameras = [camHUD];
+		add(topBar, true);
+		add(bottomBar, true);
+	}
+
+	distance = Math.max(0, distance);
+	if (topTween != null)
+		topTween.cancel();
+	if (bottomTween != null)
+		bottomTween.cancel();
+
+	var ease = distance == 0 ? FlxEase.quadIn : FlxEase.quadOut;
+	topTween = FlxTween.tween(topBar, {y: -360 + distance}, Math.max(0, duration), {ease: ease});
+	bottomTween = FlxTween.tween(bottomBar, {y: FlxG.height - distance}, Math.max(0, duration), {ease: ease});
+}

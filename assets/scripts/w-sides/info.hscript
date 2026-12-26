@@ -1,0 +1,59 @@
+var panel = null;
+var progress = null;
+var songLabel = null;
+var credits = null;
+var panelWidth = null;
+
+function createPost()
+{
+	var path = 'assets/songs/' + Paths.formatToSongPath(PlayState.SONG.song) + '/info.txt';
+	var contents = Paths.readText(path);
+	if (contents == null)
+		return;
+
+	var lines = contents.split('\n');
+	var color = trimText(lines.shift()).split(',');
+	var panelColor = 0xFF334EE0;
+	if (color.length == 3)
+		panelColor = colorFromRGB(Std.parseInt(color[0]), Std.parseInt(color[1]), Std.parseInt(color[2]));
+
+	songLabel = new FlxText(0, 0, 0, PlayState.SONG.song + ' - W Sides', 24);
+	songLabel.setFormat(Paths.font('liberbold.ttf'), 24, 0xFFFFFFFF, 'left', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+	credits = new FlxText(0, 0, 0, trimText(lines.join('\n')), 24);
+	credits.setFormat(Paths.font('zhcn.otf'), 24, 0xFFFFFFFF, 'left', FlxTextBorderStyle.OUTLINE, 0xFF000000);
+	panelWidth = Std.int(Math.max(songLabel.width, credits.width)) + 20;
+
+	panel = new FlxSprite(-panelWidth - 16, 200).makeGraphic(panelWidth, 110, panelColor);
+	panel.alpha = 0.75;
+	progress = new FlxSprite().makeGraphic(panelWidth, 5, 0xFFFFFFFF);
+	progress.scale.x = 0;
+	for (item in [panel, progress, songLabel, credits])
+	{
+		item.cameras = [camOther];
+		item.scrollFactor.set();
+		add(item, true);
+	}
+}
+
+function startSong()
+{
+	if (panel == null)
+		return;
+	FlxTween.tween(panel, {x: 0}, 1, {ease: FlxEase.cubeOut});
+	FlxTween.tween(progress.scale, {x: 1}, 5, {
+		onComplete: function(tween)
+		{
+			FlxTween.tween(panel, {x: -panelWidth - 16}, 1.5, {ease: FlxEase.quintInOut});
+		}
+	});
+}
+
+function updatePost(elapsed)
+{
+	if (panel == null)
+		return;
+	songLabel.setPosition(panel.x + 10, panel.y + 10);
+	credits.setPosition(songLabel.x, songLabel.y + songLabel.height + 2);
+	progress.setPosition(panel.x - (panelWidth * (1 - progress.scale.x) / 2), panel.y);
+}
+
