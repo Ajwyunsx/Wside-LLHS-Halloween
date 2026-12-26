@@ -1,0 +1,78 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "BLUE IDLE DANCE"
+		},
+		{
+			"offsets": [
+				56,
+				-27
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "BLUE SING LEFT"
+		},
+		{
+			"offsets": [
+				27,
+				-24
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "BLUE SING DOWN"
+		},
+		{
+			"offsets": [
+				20,
+				5
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "BLUE SING UP"
+		},
+		{
+			"offsets": [
+				7,
+				-11
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "BLUE SING RIGHT"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/extra/blue_Osides",
+	"position": [
+		-490,
+		-20
+	],
+	"healthicon": "oside",
+	"flip_x": false,
+	"healthbar_colors": [
+		51,
+		78,
+		224
+	],
+	"camera_position": [
+		-149,
+		80
+	],
+	"sing_duration": 4,
+	"scale": 0.45
+}

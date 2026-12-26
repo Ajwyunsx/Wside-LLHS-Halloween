@@ -1,0 +1,78 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-100,
+				52
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "saxdown"
+		},
+		{
+			"offsets": [
+				-22,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "saxleft"
+		},
+		{
+			"offsets": [
+				-100,
+				22
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "saxdown"
+		},
+		{
+			"offsets": [
+				0,
+				22
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "saxup"
+		},
+		{
+			"offsets": [
+				22,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "saxright"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/extra/sax",
+	"position": [
+		0,
+		0
+	],
+	"healthicon": "gunmu",
+	"flip_x": true,
+	"healthbar_colors": [
+		197,
+		218,
+		247
+	],
+	"camera_position": [
+		610,
+		810
+	],
+	"sing_duration": 6.1,
+	"scale": 1
+}

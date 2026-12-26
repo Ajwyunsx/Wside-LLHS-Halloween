@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="cheese.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="cheeseidle0000" x="1531" y="0" width="796" height="977" frameX="-3" frameY="-72" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0001" x="1531" y="0" width="796" height="977" frameX="-3" frameY="-72" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0002" x="0" y="1024" width="775" height="1003" frameX="-13" frameY="-46" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0003" x="0" y="1024" width="775" height="1003" frameX="-13" frameY="-46" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0004" x="764" y="0" width="767" height="1018" frameX="-13" frameY="-31" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0005" x="764" y="0" width="767" height="1018" frameX="-13" frameY="-31" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0006" x="0" y="0" width="764" height="1024" frameX="-13" frameY="-25" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0007" x="0" y="0" width="764" height="1024" frameX="-13" frameY="-25" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0008" x="0" y="0" width="764" height="1024" frameX="-13" frameY="-25" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0009" x="0" y="0" width="764" height="1024" frameX="-13" frameY="-25" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0010" x="0" y="0" width="764" height="1024" frameX="-13" frameY="-25" frameWidth="813" frameHeight="1064"/>
+	<SubTexture name="cheeseidle0011" x="0" y="0" width="764" height="1024" frameX="-13" frameY="-25" frameWidth="813" frameHeight="1064"/>
+</TextureAtlas>

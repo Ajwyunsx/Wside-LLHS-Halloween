@@ -1,0 +1,78 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "LOGGO WORRIED IDLE"
+		},
+		{
+			"offsets": [
+				17,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "LOGGO WORRIED LEFT"
+		},
+		{
+			"offsets": [
+				6,
+				-15
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "LOGGO WORRIED DOWN"
+		},
+		{
+			"offsets": [
+				1,
+				50
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "LOGGO WORRIED UP"
+		},
+		{
+			"offsets": [
+				-46,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "LOGGO WORRIED RIGHT"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/extra/loggo_Worried",
+	"position": [
+		-670,
+		-90
+	],
+	"healthicon": "wside",
+	"flip_x": false,
+	"healthbar_colors": [
+		51,
+		78,
+		224
+	],
+	"camera_position": [
+		-480,
+		420
+	],
+	"sing_duration": 4,
+	"scale": 0.4
+}

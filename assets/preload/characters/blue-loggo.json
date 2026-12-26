@@ -1,0 +1,78 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "idle",
+			"loop": false,
+			"name": "LOGGO IDLE DANCE"
+		},
+		{
+			"offsets": [
+				46,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "LOGGO SING LEFT"
+		},
+		{
+			"offsets": [
+				0,
+				-15
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "LOGGO SING DOWN"
+		},
+		{
+			"offsets": [
+				-1,
+				49
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "LOGGO SING UP"
+		},
+		{
+			"offsets": [
+				-44,
+				0
+			],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "LOGGO SING RIGHT"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/extra/loggo_sprite",
+	"position": [
+		-670,
+		-90
+	],
+	"healthicon": "loggo1",
+	"flip_x": false,
+	"healthbar_colors": [
+		51,
+		78,
+		224
+	],
+	"camera_position": [
+		-100,
+		0
+	],
+	"sing_duration": 6.1,
+	"scale": 0.3
+}

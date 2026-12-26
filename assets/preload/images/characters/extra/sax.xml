@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sax.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="saxright0000" x="0" y="0" width="369" height="384" frameX="-18" frameY="-63" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="saxleft0000" x="738" y="0" width="369" height="384" frameX="-18" frameY="-63" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="saxup0000" x="369" y="0" width="369" height="384" frameX="-18" frameY="-63" frameWidth="512" frameHeight="512"/>
+	<SubTexture name="saxdown0000" x="738" y="0" width="369" height="384" frameX="-117" frameY="-114" frameWidth="512" frameHeight="512"/>
+</TextureAtlas>

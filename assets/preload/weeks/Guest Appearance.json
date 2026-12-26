@@ -1,0 +1,24 @@
+{
+	"songs": [
+		[
+			"Guest Appearance",
+			"oside",
+            [
+                51,
+        		78,
+        		224
+			]
+		]
+	],
+	"hideFreeplay": false,
+	"weekBackground": "stage",
+	"difficulties": "Hard",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"hideStoryMode": true,
+	"weekBefore": "WeeksLong",
+	"startUnlocked": true
+}

@@ -1,0 +1,35 @@
+{
+    "difficulties": "Hard",
+    "hideFreeplay": false,
+    "hideStoryMode": false,
+    "songs": [
+        [
+            "Christmas",
+            "loggo1",
+            [
+                51,
+        		78,
+        		224
+            ]
+        ],
+        [
+            "Spookpostor",
+            "loggo2",
+            [
+                51,
+        		78,
+        		224
+            ]
+        ]
+    ],
+    "startUnlocked": true,
+    "storyName": "GunMu",
+    "weekBackground": "GunMu",
+    "weekBefore": "tutorial",
+    "weekCharacters": [
+        "dad",
+        "bf",
+        "gf"
+    ],
+    "weekName": "GunMu"
+}

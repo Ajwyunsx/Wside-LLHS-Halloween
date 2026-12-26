@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="crewmate_walk.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="walk0000" x="0" y="0" width="967" height="1232" frameX="-14" frameY="-35" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0001" x="0" y="0" width="967" height="1232" frameX="-14" frameY="-35" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0002" x="0" y="1232" width="924" height="1261" frameX="-32" frameY="-28" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0003" x="0" y="1232" width="924" height="1261" frameX="-32" frameY="-28" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0004" x="1871" y="0" width="893" height="1264" frameX="-40" frameY="-15" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0005" x="1871" y="0" width="893" height="1264" frameX="-40" frameY="-15" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0006" x="2764" y="0" width="884" height="1256" frameX="-45" frameY="-13" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0007" x="2764" y="0" width="884" height="1256" frameX="-45" frameY="-13" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0008" x="967" y="0" width="904" height="1254" frameX="-40" frameY="-15" frameWidth="987" frameHeight="1289"/>
+	<SubTexture name="walk0009" x="967" y="0" width="904" height="1254" frameX="-40" frameY="-15" frameWidth="987" frameHeight="1289"/>
+</TextureAtlas>

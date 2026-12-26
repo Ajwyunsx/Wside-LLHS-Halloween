@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="greenhat.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="hatidle0000" x="0" y="1044" width="898" height="1015" frameX="-15" frameY="-45" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0001" x="0" y="1044" width="898" height="1015" frameX="-15" frameY="-45" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0002" x="1807" y="0" width="899" height="1025" frameX="-16" frameY="-35" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0003" x="1807" y="0" width="899" height="1025" frameX="-16" frameY="-35" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0004" x="904" y="0" width="903" height="1043" frameX="-14" frameY="-17" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0005" x="904" y="0" width="903" height="1043" frameX="-14" frameY="-17" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0006" x="0" y="0" width="904" height="1044" frameX="-13" frameY="-16" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0007" x="0" y="0" width="904" height="1044" frameX="-13" frameY="-16" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0008" x="0" y="0" width="904" height="1044" frameX="-13" frameY="-16" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0009" x="0" y="0" width="904" height="1044" frameX="-13" frameY="-16" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0010" x="0" y="0" width="904" height="1044" frameX="-13" frameY="-16" frameWidth="929" frameHeight="1074"/>
+	<SubTexture name="hatidle0011" x="0" y="0" width="904" height="1044" frameX="-13" frameY="-16" frameWidth="929" frameHeight="1074"/>
+</TextureAtlas>
